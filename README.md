@@ -4,6 +4,24 @@ I'm a third-year CS student at HTU (Amman). When I started studying Operating Sy
 
 **It is one HTML file. Double-click `os-explorer.html`. No install, no internet, works in light and dark mode and on a phone.**
 
+## Screenshots
+
+![The scheduling simulator](docs/screenshots/os-1.jpg)
+
+*The scheduling simulator*
+
+![FIFO, OPT and LRU](docs/screenshots/os-2.jpg)
+
+*FIFO, OPT and LRU*
+
+![The life of a process](docs/screenshots/os-3.jpg)
+
+*The life of a process*
+
+![The paging translator](docs/screenshots/os-4.jpg)
+
+*The paging translator*
+
 ## What is in it
 
 40 screens, in the order the course teaches:
