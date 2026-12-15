@@ -2,6 +2,10 @@
 
 I'm a third-year CS student at HTU (Amman). When I started studying Operating Systems I realised I could not learn it by only reading slides, so I built the study page I wished I had.
 
+### [⬇ Download it (ZIP)](https://github.com/userLeen00/os-interactive-study/archive/refs/heads/main.zip)
+
+You are welcome to download it and study with it.
+
 **It is one HTML file. Double-click `os-explorer.html`. No install, no internet, works in light and dark mode and on a phone.**
 
 ## Screenshots
