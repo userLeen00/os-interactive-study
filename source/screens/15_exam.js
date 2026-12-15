@@ -1,0 +1,21 @@
+/* Exam roadmap: memory management (L9 to L11) and virtual memory (L12) */
+const EXAM=[
+ ['Lecture 9','Binding, MMU, base and limit',[['binding','Open']],'Turn a logical address into a physical one, or say it traps.','Relocation register 14000, limit 3000. Where do logical 346 and 3500 go?','346 → 14346. 3500 is not below the limit, so it traps.',false],
+ ['Lecture 9','Partitions and fragmentation',[['fit','Open']],'Place processes with first, best and worst fit. Tell internal from external fragmentation.','Holes in order: 100, 500, 200, 300, 600 KB. Where does a 212 KB process go with each fit?','First fit: the 500 hole. Best fit: the 300 hole. Worst fit: the 600 hole.',false],
+ ['Lecture 10','Paging translator',[['paging','Open']],'Split an address into page number and offset, then find the physical address.','1 KB pages, page 5 is in frame 1. What is logical 0x142A?','Page 5, offset 0x02A. Frame 1 starts at 0x400, so 0x042A.',true],
+ ['Lecture 10','TLB and effective access time',[['tlb','Open']],'Calculate the effective access time (EAT).','Hit ratio 80%, memory access 10 ns. EAT?','0.8 × 10 + 0.2 × 20 = 12 ns.',true],
+ ['Lecture 11','Multilevel tables and swapping',[['bigpt','Page tables'],['swap','Swapping']],'Count page-table levels and swap time.','32-bit addresses, 4 KB pages, 4-byte entries: how many levels? And how long to swap 100 MB out and back in at 50 MB/s?','2 levels (20 page bits ÷ 10 per level). Swapping takes 2 s out + 2 s in = 4 s.',false],
+ ['Lecture 12','Demand paging and the page fault',[['vmidea','Demand paging'],['fault','8 steps']],'Say the page-fault steps, and what the hardware and the OS each do.','What does the CPU do while the disk reads the missing page, and where does the page go?','The CPU runs another process. The page goes into a RAM frame.',true],
+ ['Lecture 12','Page replacement',[['replace','Open']],'Run FIFO, LRU and OPT by hand.','String 7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1 with 3 frames: how many faults for FIFO, LRU and OPT?','FIFO 15, LRU 12, OPT 9.',true],
+ ['Lecture 12','How slow is a page fault?',[['vmperf','Open']],'Calculate access time with page faults.','Memory 1 µs, fault service 10 ms, p = 0.001. EAT?','0.999 × 1 + 0.001 × 10000 ≈ 11 µs.',false]];
+
+add('exam','★ Exam: memory and virtual memory','Exam roadmap','Your exam roadmap: memory and virtual memory','Go from top to bottom. Read the slides, play the screen, answer the question before you look, then tick the step.',
+()=>`<div class="card"><p class="big" id="exN" aria-live="polite"></p><div class="row m"><button class="btn" id="exS">Short on time: show only the 4 most important</button></div><p class="sm mu">The “do first” mark is Claude’s guess, not something the doctor said.</p></div>
+${EXAM.map((s,i)=>`<div class="card exc" data-star="${s[6]?1:0}" style="margin-top:14px"><label class="row"><input type="checkbox" data-ex="${i}"><b>${i+1}. ${s[1]}</b><span class="tag">${s[0]}</span>${s[6]?'<span class="tag k-meas">★ do first</span>':''}</label>
+<p>You should be able to: ${s[3]}</p><div class="row">${s[2].map(([id,t])=>`<button class="btn pri" onclick="go('${id}')">${t}</button>`).join('')}</div>
+<details style="margin-top:10px"><summary><b>Check yourself:</b> ${s[4]}</summary><p class="note ok">${s[5]}</p></details></div>`).join('')}
+<div class="card" style="margin-top:14px"><h3>Last step</h3><p>Do the quiz, and read the questions to ask the doctor.</p><div class="row"><button class="btn pri" onclick="go('quiz')">Test yourself</button><button class="btn" onclick="go('ask')">Ask the doctor</button></div></div>`,
+el=>{let done={};try{done=JSON.parse(localStorage.getItem('os-exam')||'{}')}catch(e){}
+ const count=()=>{const n=EXAM.filter((s,i)=>done[i]).length;$('#exN',el).textContent=`${n} of ${EXAM.length} steps done`};
+ $$('[data-ex]',el).forEach(c=>{c.checked=!!done[c.dataset.ex];c.onchange=()=>{done[c.dataset.ex]=c.checked;try{localStorage.setItem('os-exam',JSON.stringify(done))}catch(e){}count()}});
+ let only=false;$('#exS',el).onclick=()=>{only=!only;$$('.exc',el).forEach(c=>c.hidden=only&&c.dataset.star!=='1');$('#exS',el).textContent=only?'Show all 8 steps':'Short on time: show only the 4 most important'};count()});
